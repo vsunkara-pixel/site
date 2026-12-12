@@ -118,9 +118,12 @@ nav .btn{min-height:42px;padding:0 18px;color:#1d1206}
 .hx-trust span{display:block;margin-top:4px;color:var(--mut);font-size:.9rem;max-width:16ch}
 .hx-art{position:relative;min-height:580px}
 .hx-panel{position:absolute;inset:0 0 70px 60px;border-radius:28px;background:linear-gradient(150deg,#3d4fae,#2c398f 45%,#141a3d);overflow:hidden;box-shadow:0 40px 80px -40px rgba(20,26,61,.7)}
-.hx-panel::after{content:"";position:absolute;width:150px;height:150px;right:-50px;top:-50px;border-radius:50%;background:var(--or);opacity:.9}
+.hx-panel::after{content:"";position:absolute;width:110px;height:110px;right:-45px;top:-45px;border-radius:50%;background:var(--or);opacity:.9}
 .hx-wm{position:absolute;right:-30px;bottom:-30px;width:78%;opacity:.12}
-.hx-q{position:absolute;top:44px;left:44px;right:110px;color:#fff;font:600 clamp(1.15rem,1.6vw,1.4rem)/1.3 Outfit,system-ui,sans-serif;letter-spacing:-.01em;z-index:1}
+.hx-q{position:absolute;top:36px;left:36px;right:36px;color:#fff;font:600 clamp(1.15rem,1.6vw,1.4rem)/1.3 Outfit,system-ui,sans-serif;letter-spacing:-.01em;z-index:1}
+.hx-areas{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.hx-q b{display:block;font:600 1.05rem Outfit,system-ui,sans-serif;margin-bottom:8px}
+.hx-areas li{font:500 .82rem/1 Figtree,system-ui,sans-serif;color:#fff;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
 .hx-q span{display:block;margin-bottom:10px;font:600 .85rem Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f6c08f}
 .hx-card{position:absolute;left:0;bottom:0;width:min(330px,72%);display:grid;background:var(--card);color:var(--ink);border-radius:20px;overflow:hidden;text-decoration:none;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(20,26,61,.6);transition:transform .2s}
 .hx-card:hover{transform:translateY(-4px)}
@@ -294,7 +297,7 @@ footer .in{display:grid;gap:26px}
             <input type="radio" name="qi" id="qSell" value="sell"><label for="qSell">Sell</label>
           </div>
           <div class="qs-row">
-            <label class="qs-f"><span>Area</span><select id="qArea"><optgroup label="Pennsylvania counties"><option>Chester County, PA</option><option>Delaware County, PA</option><option>Montgomery County, PA</option><option>Bucks County, PA</option><option>Lehigh County, PA</option><option>Philadelphia, PA</option></optgroup><optgroup label="Pennsylvania towns"><option>Downingtown</option><option>Exton</option><option>West Chester</option><option>Malvern</option><option>Chester Springs</option><option>Media</option><option>Glen Mills</option><option>King of Prussia</option><option>Allentown</option><option>Macungie</option></optgroup><optgroup label="Delaware"><option>New Castle County, DE</option><option>Wilmington, DE</option><option>Newark, DE</option><option>Middletown, DE</option></optgroup><option>Other / not sure yet</option></select></label>
+            <label class="qs-f"><span>Area</span><select id="qArea"><optgroup label="Pennsylvania counties"><option>Chester County, PA</option><option>Delaware County, PA</option><option>Montgomery County, PA</option><option>Bucks County, PA</option><option>Lehigh County, PA</option><option>Northampton County, PA</option><option>Berks County, PA</option><option>Lancaster County, PA</option><option>Philadelphia, PA</option></optgroup><optgroup label="Pennsylvania towns"><option>Downingtown</option><option>Exton</option><option>West Chester</option><option>Malvern</option><option>Chester Springs</option><option>Media</option><option>Glen Mills</option><option>King of Prussia</option><option>Allentown</option><option>Macungie</option></optgroup><optgroup label="Delaware"><option>New Castle County, DE</option><option>Wilmington, DE</option><option>Newark, DE</option><option>Middletown, DE</option><option>Kent County, DE (Dover, Smyrna)</option><option>Sussex County, DE (Lewes, Millsboro)</option></optgroup><option>Other / not sure yet</option></select></label>
             <button class="btn b1" type="submit" id="qGo">See homes</button>
           </div>
         </form>
@@ -307,7 +310,10 @@ footer .in{display:grid;gap:26px}
       <div class="hx-art" aria-hidden="true">
         <div class="hx-panel">
           <img class="hx-wm" src="assets/mark-white.png" alt="">
-          <p class="hx-q"><span>Serving</span>Chester County, the Lehigh Valley, Philly suburbs and Delaware</p>
+          <div class="hx-q"><span>Serving</span>
+            <b>Pennsylvania</b><ul class="hx-areas"><li>Chester</li><li>Montgomery</li><li>Bucks</li><li>Delaware Co.</li><li>Philadelphia</li><li>Lehigh Valley</li><li>Berks</li><li>Lancaster</li></ul>
+            <b>Delaware</b><ul class="hx-areas"><li>New Castle</li><li>Middletown</li><li>Kent</li><li>Sussex</li></ul>
+          </div>
         </div>
         <a class="hx-card" href="#homes" tabindex="-1">
           <span class="hx-ph"><img src="https://images.homes.com/listings/117/9094791794-334225622/21-eagle-ln-malvern-pa-primaryphoto.jpg" alt="" decoding="async" onerror="this.remove()"><span class="pill p-sale">For sale</span></span>
@@ -461,7 +467,7 @@ footer .in{display:grid;gap:26px}
         </div>
         <label for="fEmail">Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
         <div class="f2">
-          <label for="fArea">Area<select id="fArea" name="area"><optgroup label="Pennsylvania counties"><option>Chester County, PA</option><option>Delaware County, PA</option><option>Montgomery County, PA</option><option>Bucks County, PA</option><option>Lehigh County, PA</option><option>Philadelphia, PA</option></optgroup><optgroup label="Pennsylvania towns"><option>Downingtown</option><option>Exton</option><option>West Chester</option><option>Malvern</option><option>Chester Springs</option><option>Media</option><option>Glen Mills</option><option>King of Prussia</option><option>Allentown</option><option>Macungie</option></optgroup><optgroup label="Delaware"><option>New Castle County, DE</option><option>Wilmington, DE</option><option>Newark, DE</option><option>Middletown, DE</option></optgroup><option>Other / not sure yet</option></select></label>
+          <label for="fArea">Area<select id="fArea" name="area"><optgroup label="Pennsylvania counties"><option>Chester County, PA</option><option>Delaware County, PA</option><option>Montgomery County, PA</option><option>Bucks County, PA</option><option>Lehigh County, PA</option><option>Northampton County, PA</option><option>Berks County, PA</option><option>Lancaster County, PA</option><option>Philadelphia, PA</option></optgroup><optgroup label="Pennsylvania towns"><option>Downingtown</option><option>Exton</option><option>West Chester</option><option>Malvern</option><option>Chester Springs</option><option>Media</option><option>Glen Mills</option><option>King of Prussia</option><option>Allentown</option><option>Macungie</option></optgroup><optgroup label="Delaware"><option>New Castle County, DE</option><option>Wilmington, DE</option><option>Newark, DE</option><option>Middletown, DE</option><option>Kent County, DE (Dover, Smyrna)</option><option>Sussex County, DE (Lewes, Millsboro)</option></optgroup><option>Other / not sure yet</option></select></label>
           <label for="fWhen">Timeline<select id="fWhen" name="when"><option>Within 3 months</option><option>3 to 6 months</option><option>6+ months</option><option>Just exploring</option></select></label>
         </div>
         <label for="fMsg">Message<textarea id="fMsg" name="message" placeholder="Towns, price range, bedrooms, anything that matters to you"></textarea></label>
