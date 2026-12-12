@@ -1,0 +1,9 @@
+{
+  "name": "venkarealty-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static site for Venka Realty. No dependencies; build just copies files into dist/ and build/.",
+  "scripts": {
+    "build": "rm -rf dist build && mkdir -p dist build && cp -r index.html assets dist/ && cp -r index.html assets build/"
+  }
+}
