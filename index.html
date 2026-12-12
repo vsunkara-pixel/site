@@ -563,14 +563,27 @@ footer .in{display:grid;gap:26px}
       Message:f.message.value.trim()||"(no message)"
     };
     btn.disabled=true;btn.textContent="Sending...";out.hidden=false;out.textContent="Sending your message...";
+    const classic=()=>{
+      // Fallback: a normal form post to FormSubmit, which shows its own confirmation and returns here.
+      const h=document.createElement("form");h.method="POST";h.action=LEAD_TO.replace("/ajax/","/");h.style.display="none";
+      Object.entries({...data,_next:location.origin+location.pathname+"?sent=1#contact",_captcha:"false"}).forEach(([k,v])=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;h.appendChild(i)});
+      document.body.appendChild(h);h.submit();
+    };
     try{
       const r=await fetch(LEAD_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
       const j=await r.json().catch(()=>({}));
-      if(!r.ok||j.success==="false"||j.success===false)throw new Error(j.message||r.status);
+      const ok=r.ok&&String(j.success)==="true";
+      if(!ok){
+        const m=String(j.message||"");
+        console.warn("FormSubmit:",r.status,m);
+        if(/activat/i.test(m)){out.textContent="Almost there: this form is being set up. The site owner needs to click the activation link FormSubmit just emailed to venkarealty@gmail.com. Until then, please call or text Venka at (484) 636-6268.";return}
+        classic();return;
+      }
       out.textContent="Thanks, "+data.Name+". Your message is on its way to Venka, who will get back to you soon. For anything urgent, call or text (484) 636-6268.";
       f.reset();
     }catch(err){
-      out.textContent="Sorry, your message didn't go through. Please call or text Venka at (484) 636-6268, or email venkarealty@gmail.com.";
+      console.warn("FormSubmit fetch failed, using normal form post",err);
+      classic();return;
     }finally{btn.disabled=false;btn.textContent="Send message"}
   });
   const qs=document.getElementById("qs");
@@ -586,6 +599,7 @@ footer .in{display:grid;gap:26px}
     document.getElementById(k==="rent"?"iRent":"iBuy").checked=true;
     document.getElementById("homes").scrollIntoView({behavior:"smooth"});
   });
+  if(/[?&]sent=1/.test(location.search)){const o=document.getElementById("fOut");o.hidden=false;o.textContent="Thanks. Your message is on its way to Venka, who will get back to you soon."}
   document.getElementById("yr").textContent=new Date().getFullYear();
 }
 </script>
