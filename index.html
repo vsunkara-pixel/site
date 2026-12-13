@@ -265,6 +265,18 @@ dl.facts{margin:6px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr
 .facts div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
 .facts dt{font-size:.9rem;color:var(--mut)}
 .facts dd{margin:2px 0 0;font-weight:600}
+.ab .head{position:sticky;top:96px;display:grid;gap:14px}
+.motto{font-weight:700;color:#e28b41;letter-spacing:.02em;font-size:1.1rem}
+.sig{display:grid;gap:2px;border-left:3px solid #2c398f;padding:4px 0 4px 14px;font-size:.95rem;color:var(--mut)}
+.sig b{color:var(--ink,inherit);font-size:1rem}
+.ablist{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;gap:10px}
+ul.ck{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+ul.ck li{position:relative;padding-left:26px;font-size:.97rem}
+ul.ck li:before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;background:#2c398f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.4' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/12px no-repeat}
+.commit{background:linear-gradient(135deg,#2c398f,#1e2766);color:#fff;border-radius:18px;padding:24px;display:grid;gap:10px;justify-items:start}
+.commit p{color:#dfe3f7}
+.commit .btn{background:#e28b41;color:#fff;border-color:#e28b41}
+@media (max-width:860px){.ab .head{position:static}ul.ck{grid-template-columns:1fr}}
 .rev{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:10px}
 .rev p{color:var(--mut)}
 @media(max-width:860px){.ab{grid-template-columns:1fr}}
@@ -453,20 +465,53 @@ footer .in{display:grid;gap:26px}
   <section class="band about" id="about">
     <div class="in ab">
       <div class="head" style="margin:0">
-        <span class="kick">About Venka</span>
-        <h2>Local knowledge, honest advice, steady follow-through</h2>
+        <span class="kick">Meet Venka Reddy Sunkara</span>
+        <h2>Your Trusted Real Estate Partner in Pennsylvania &amp; Delaware</h2>
+        <p class="motto">Experience. Integrity. Results.</p>
+        <div class="sig">
+          <b>Venka Reddy Sunkara | Realtor®</b>
+          <span>Venka Realty | Tesla Realty Group</span>
+          <span>Licensed in Pennsylvania &amp; Delaware</span>
+        </div>
+        <dl class="facts">
+          <div><dt>Experience</dt><dd>10+ years</dd></div>
+          <div><dt>Homes sold</dt><dd>300+</dd></div>
+          <div><dt>PA license</dt><dd>RS350408</dd></div>
+          <div><dt>Languages</dt><dd>English, Telugu</dd></div>
+        </dl>
       </div>
       <div class="tx">
-        <p>Venka Reddy Sunkara is a REALTOR® with Tesla Realty Group, LLC, licensed in Pennsylvania and Delaware. Over more than ten years in real estate, Venka has helped families buy, sell and rent homes from Downingtown townhouses to Chester Springs single-family homes above $1 million.</p>
-        <p>Venka works with buyers and sellers, and also manages a steady book of listings and rentals for owners. Clients can work with Venka in English or Telugu.</p>
-        <dl class="facts">
-          <div><dt>Brokerage</dt><dd>Tesla Realty Group, LLC</dd></div>
-          <div><dt>Licensed in</dt><dd>Pennsylvania and Delaware</dd></div>
-          <div><dt>PA license</dt><dd>RS350408</dd></div>
-          <div><dt>Experience</dt><dd>10+ years</dd></div>
-          <div><dt>Languages</dt><dd>English, Telugu</dd></div>
-          <div><dt>Services</dt><dd>Buying, selling, rentals</dd></div>
-        </dl>
+        <p>Venka Reddy Sunkara, founder of Venka Realty and a licensed Realtor® with Tesla Realty Group, is dedicated to helping individuals, families, investors, and businesses achieve their real estate goals with confidence.</p>
+        <p>With over 300 homes sold and extensive experience in residential and commercial real estate, Venka brings in-depth market knowledge, strong negotiation skills, and a personalized approach to every transaction.</p>
+        <p>Whether you are purchasing your first home, selling your existing property, relocating, or building your real estate investment portfolio, Venka is committed to protecting your interests, maximizing value, and making your real estate journey seamless and rewarding.</p>
+        <div class="ablist">
+          <h3>Areas of Expertise</h3>
+          <ul class="ck">
+            <li>Residential Home Buying &amp; Selling</li>
+            <li>Luxury Homes &amp; New Construction</li>
+            <li>Real Estate Investment Opportunities</li>
+            <li>Commercial &amp; Multifamily Properties</li>
+            <li>Rental Properties &amp; Leasing</li>
+            <li>Real Estate Consulting &amp; Market Analysis</li>
+          </ul>
+        </div>
+        <p>Serving Pennsylvania and Delaware, with extensive local expertise across Chester County, Downingtown, Exton, Chester Springs, Malvern, West Chester, and surrounding communities.</p>
+        <p>Venka believes real estate is more than just buying and selling properties. It's about building lasting relationships, creating opportunities, and helping clients achieve long-term financial success.</p>
+        <div class="ablist">
+          <h3>Why Choose Venka Realty?</h3>
+          <ul class="ck">
+            <li>Proven track record of successful transactions</li>
+            <li>Personalized service and professional guidance</li>
+            <li>Strong market knowledge and negotiation expertise</li>
+            <li>Transparent communication and client-first approach</li>
+            <li>Dedicated support from the initial consultation through closing</li>
+          </ul>
+        </div>
+        <div class="commit">
+          <h3>Your Goals. Your Dreams. Our Commitment.</h3>
+          <p>Let Venka Realty help you find the right property, make informed decisions, and turn your real estate dreams into reality.</p>
+          <a class="btn" href="#contact">Let's Make Your Next Move a Successful One</a>
+        </div>
         <div class="rev">
           <h3>Worked with Venka?</h3>
           <p>Reviews help the next family decide. Share your experience on Venka's <a href="https://www.homes.com/real-estate-agents/venka-sunkara/397tfhg/" target="_blank" rel="noopener">Homes.com</a> or <a href="https://www.ratemyagent.com/real-estate-agent/venka-sunkara-b17fei/sales" target="_blank" rel="noopener">RateMyAgent</a> profile.</p>
