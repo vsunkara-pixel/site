@@ -616,6 +616,15 @@ body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:G
 /* hero headline: two lines, smaller */
 .hx h1{font-size:clamp(1.7rem,3.4vw,3.1rem);white-space:nowrap;line-height:1.12}
 @media(max-width:560px){.hx h1{font-size:clamp(1.45rem,7.4vw,2rem)}}
+
+/* How can I help you */
+.help{padding:40px max(5vw,16px) 8px}
+.help h2{text-align:center;font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 20px}
+.hg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1100px;margin:0 auto}
+.hc{display:grid;justify-items:center;align-content:start;gap:12px;padding:24px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);font-weight:600;font-size:1.05rem;text-align:center;transition:transform .15s,box-shadow .15s,border-color .15s}
+.hc:hover{transform:translateY(-2px);border-color:var(--or);box-shadow:0 14px 30px -22px rgba(20,38,59,.5)}
+.hc svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:820px){.hg{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -673,6 +682,18 @@ body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:G
           </div>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <section class="help" aria-labelledby="helpH">
+    <div class="in">
+      <h2 id="helpH">How Can I Help You?</h2>
+      <div class="hg">
+        <a class="hc" href="#homes" data-go="sale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Buy a Home</span></a>
+        <a class="hc" href="#value"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="9" r="4.5"/><path d="M11.8 12.2 4 20"/><path d="M6 18l2 2"/><path d="M8 16l2 2"/></svg><span>Sell Your Home</span></a>
+        <a class="hc" href="#homes" data-go="rent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h9v15"/><path d="M13 9h7v11"/><path d="M2 20h20"/><path d="M7 9h3M7 13h3"/></svg><span>Find a Rental</span></a>
+        <a class="hc" href="#contact" data-go="invest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 17v-3M10 17v-5M14 17v-7M18 17v-9"/><path d="M5 10l5-4 4 3 6-5"/></svg><span>Invest in Real Estate</span></a>
+      </div>
     </div>
   </section>
 
@@ -1093,6 +1114,10 @@ body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:G
       classic();return;
     }finally{btn.disabled=false;btn.textContent=label}
   };
+
+  document.querySelectorAll(".hc[data-go]").forEach(a=>a.addEventListener("click",()=>{const g=a.dataset.go;
+    if(g==="invest"){const r=document.getElementById("iBuy");if(r)r.checked=true;const m=document.getElementById("fMsg");if(m&&!m.value)m.value="I'm interested in investment properties.";return}
+    const b=document.querySelector('#tabs button[data-k="'+g+'"]');if(b)b.click();}));
   document.getElementById("lead").addEventListener("submit",e=>{
     e.preventDefault();
     const f=e.target,out=document.getElementById("fOut"),btn=f.querySelector("button[type=submit]");
