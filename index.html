@@ -327,6 +327,23 @@ form{gap:12px}.cbox{gap:14px}
 .grid{grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:16px}.tabs{margin-bottom:18px}
 dl.facts{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:460px){dl.facts{grid-template-columns:1fr 1fr}}
+#calculator .head .lede{font-size:1rem}
+.calc{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+.cbox{padding:20px;gap:12px}
+.cbox .f2{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
+.cbox label{font-size:.85rem;gap:4px}
+.cbox input,.cbox select{min-height:40px;padding:8px 10px}
+.out{grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:center}
+.out .big{font-size:clamp(2.2rem,4vw,3rem)}
+.out .bar,.out .fine:last-child{grid-column:1/-1}
+.out .bar{height:10px;order:3}
+.out .fine:last-child{order:4}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+@media(max-width:560px){.cbox .f2{grid-template-columns:1fr 1fr}.out{grid-template-columns:1fr}}
+dl.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.out .leg{gap:4px;font-size:.95rem}.out .leg div{padding-bottom:4px}
+.brand{gap:9px}.brand .m{height:30px}.bt b{font-size:1.08rem}.bt small{font-size:.58rem;letter-spacing:.12em}
+@media(max-width:520px){.brand .m{height:28px}.bt b{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -436,7 +453,6 @@ dl.facts{grid-template-columns:repeat(3,minmax(0,1fr))}
         <dl class="facts">
           <div><dt>Experience</dt><dd>10+ years</dd></div>
           <div><dt>PA license</dt><dd>RS350408</dd></div>
-          <div><dt>Languages</dt><dd>English, Telugu</dd></div>
         </dl>
       </div>
       <div class="tx">
@@ -511,8 +527,8 @@ dl.facts{grid-template-columns:repeat(3,minmax(0,1fr))}
           <label for="cDown">Down payment (%)<input id="cDown" type="number" inputmode="decimal" min="0" max="100" step="1" value="20"></label>
           <label for="cRate">Interest rate (%)<input id="cRate" type="number" inputmode="decimal" min="0" step="0.05" value="6.25"></label>
           <label for="cYears">Loan term<select id="cYears"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></label>
-          <label for="cTax">Property tax (% per year)<input id="cTax" type="number" inputmode="decimal" min="0" step="0.05" value="1.6"></label>
-          <label for="cIns">Insurance ($ per year)<input id="cIns" type="number" inputmode="numeric" min="0" step="50" value="1500"></label>
+          <label for="cTax">Property tax (%/yr)<input id="cTax" type="number" inputmode="decimal" min="0" step="0.05" value="1.6"></label>
+          <label for="cIns">Insurance ($/yr)<input id="cIns" type="number" inputmode="numeric" min="0" step="50" value="1500"></label>
         </div>
         <div class="out" aria-live="polite">
           <div><div class="big" id="cOut">$0</div><span class="fine">estimated per month</span></div>
