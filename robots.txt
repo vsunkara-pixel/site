@@ -1,0 +1,5 @@
+# Venka Realty: search engines and AI assistants are welcome to read this site.
+User-agent: *
+Allow: /
+
+Sitemap: https://venkarealty.com/sitemap.xml

@@ -4,6 +4,6 @@
   "private": true,
   "description": "Static site for Venka Realty. No dependencies; the build refreshes rates.json (weekly mortgage rates) and copies files into dist/ and build/.",
   "scripts": {
-    "build": "node scripts/rates.js; rm -rf dist build && mkdir -p dist build && for o in dist build; do cp -r index.html assets $o/; if [ -f rates.json ]; then cp rates.json $o/; fi; done"
+    "build": "node scripts/rates.js; rm -rf dist build && mkdir -p dist build && for o in dist build; do cp -r index.html assets guides robots.txt sitemap.xml llms.txt $o/; if [ -f rates.json ]; then cp rates.json $o/; fi; done"
   }
 }
