@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
   --bg:light-dark(#ffffff,#0d1130);
   --soft:light-dark(#f3f4fb,#141a42);
   --card:light-dark(#ffffff,#18204d);
@@ -502,13 +502,13 @@ body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:G
       </div>
       <div class="tx">
         <p>Venka Reddy Sunkara started Venka Realty and is a licensed Realtor® with Tesla Realty Group, and works with first-time buyers, growing families, investors and small businesses.</p>
-        <p>With more than 300 homes sold, plus commercial deals, Venka knows what homes are really worth here and how to negotiate for you.</p>
+        <p>Years of residential and commercial deals across Pennsylvania and Delaware mean Venka knows what homes are really worth here and how to negotiate for you.</p>
         <p>Buying your first place, selling the house you raised your kids in, relocating for work, or adding a rental to your portfolio: Venka looks out for your interests and keeps the process as simple as it can be.</p>
         <p>A lot of Venka's business comes from past clients and their friends. Venka would rather give you straight advice and work with you for years than push a quick sale.</p>
         <div class="ablist">
           <h3>Why people work with Venka</h3>
           <ul class="ck">
-            <li>More than 300 homes sold</li>
+            <li>Years of closed sales across PA and DE</li>
             <li>You work with Venka directly, not a handoff to an assistant</li>
             <li>Knows local prices and negotiates hard for you</li>
             <li>Straight answers and quick replies</li>
@@ -596,7 +596,7 @@ body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:G
       </div>
       <div class="tabs" role="group" aria-label="Filter homes" id="tabs"></div>
       <div class="grid" id="grid"></div>
-      <p class="note">Listings and photos from public Bright MLS data shown on Homes.com, December 2026. Photos belong to their listing brokers and photographers. Availability changes quickly, so call or text Venka for the latest. Sold homes include sales where Venka represented the buyer, the seller, or both.</p>
+      <p class="note">Listings from public Bright MLS data shown on Homes.com, December 2026. Availability changes quickly, so call or text Venka for the latest. Sold homes include sales where Venka represented the buyer, the seller, or both.</p>
     </div>
   </section>
 
@@ -698,7 +698,6 @@ body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:G
   ];
   const tabs=[["all","All"],["sale","For sale"],["rent","For rent"],["sold","Recently sold"]];
   const lab={sale:"For sale",rent:"For rent",sold:"Sold"};
-  const PH="https://images.homes.com/listings/117/";
   const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
   const pal=[["#2c398f","#f6c08f"],["#3d4fae","#cfe0ff"],["#1f2a6b","#ffd7ae"],["#4a5bbd","#ffe7cf"]];
 
@@ -722,7 +721,7 @@ body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:G
   try{cur=localStorage.getItem("vr-tab")||"sale"}catch(e){}
   const drawTabs=()=>{tabEl.innerHTML=tabs.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${n}<small>${k==="all"?homes.length:homes.filter(h=>h.s===k).length}</small></button>`).join("")};
   const drawGrid=()=>{
-    grid.innerHTML=homes.filter(h=>cur==="all"||h.s===cur).map((h,i)=>`<article class="card"><div class="art">${art(h,i)}${h.ph?`<img src="${PH}${h.ph}-primaryphoto.jpg" alt="${h.a}, ${h.t}" loading="lazy" decoding="async" width="650" height="432" onerror="this.remove()">`:""}<span class="pill p-${h.s}">${h.s==="sold"?"Sold "+h.d:lab[h.s]}</span></div><div class="cb"><div class="pr">${money.format(h.p)}${h.s==="rent"?"<small> /month</small>":""}</div><div class="ad">${h.a}</div><div class="tw">${h.t}</div><div class="sp"><span>${h.k==="town"?"Townhouse":"Single-family"}</span><span>${h.bd} bd</span><span>${h.ba} ba</span>${h.sf?`<span>${h.sf.toLocaleString("en-US")} sq ft</span>`:""}</div>${h.s!=="sold"?`<a class="property-cta" href="#contact" data-property="${h.a}, ${h.t}" data-intent="${h.s}">Request details <span aria-hidden="true">↗</span></a>`:""}</div></article>`).join("");
+    grid.innerHTML=homes.filter(h=>cur==="all"||h.s===cur).map((h,i)=>`<article class="card"><div class="art">${art(h,i)}<span class="pill p-${h.s}">${h.s==="sold"?"Sold "+h.d:lab[h.s]}</span></div><div class="cb"><div class="pr">${money.format(h.p)}${h.s==="rent"?"<small> /month</small>":""}</div><div class="ad">${h.a}</div><div class="tw">${h.t}</div><div class="sp"><span>${h.k==="town"?"Townhouse":"Single-family"}</span><span>${h.bd} bd</span><span>${h.ba} ba</span>${h.sf?`<span>${h.sf.toLocaleString("en-US")} sq ft</span>`:""}</div>${h.s!=="sold"?`<a class="property-cta" href="#contact" data-property="${h.a}, ${h.t}" data-intent="${h.s}">Request details <span aria-hidden="true">↗</span></a>`:""}</div></article>`).join("");
   };
   tabEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;try{localStorage.setItem("vr-tab",cur)}catch(err){}drawTabs();drawGrid()});
   drawTabs();drawGrid();
