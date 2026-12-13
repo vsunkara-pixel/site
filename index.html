@@ -348,6 +348,17 @@ dl.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ab .head .ablist{margin-top:6px}
 .brand{gap:7px}.brand .m{height:24px}.bt b{font-size:.92rem}.bt small{font-size:.5rem;letter-spacing:.1em}
 @media(max-width:520px){.brand .m{height:24px}.bt b{font-size:.92rem}}
+.val{background:var(--bg)}
+.vl{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,3vw,44px);align-items:start}
+.vl-tx{display:grid;gap:12px}
+ul.ck.one{grid-template-columns:1fr}
+.vf .f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
+.vf label{font-size:.88rem}
+.vf input,.vf select{min-height:42px;padding:9px 11px}
+@media(max-width:860px){.vl{grid-template-columns:1fr}}
+@media(max-width:560px){.vf .f3{grid-template-columns:1fr 1fr}}
+nav a,.bt small,.bt b{white-space:nowrap}
+@media(max-width:1320px){nav a[href="#calculator"]{display:none}}
 </style>
 </head>
 <body>
@@ -362,6 +373,7 @@ dl.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
       <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#homes">Homes</a>
+      <a href="#value">Home value</a>
       <a href="#areas">Areas</a>
       <a href="#calculator">Calculator</a>
       <a class="tel" href="tel:+14846366268"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>(484) 636-6268</a>
@@ -491,6 +503,43 @@ dl.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="band val" id="value">
+    <div class="in vl">
+      <div class="vl-tx">
+        <span class="kick">For sellers</span>
+        <h2>What's your home worth?</h2>
+        <p class="lede">Tell Venka a little about your home and get a free comparative market analysis based on recent nearby sales, not an online guess.</p>
+        <ul class="ck one">
+          <li>Recent comparable sales in your neighborhood</li>
+          <li>A suggested list price range and pricing strategy</li>
+          <li>Simple prep tips that can raise your sale price</li>
+          <li>No cost and no obligation</li>
+        </ul>
+        <p class="fine">Usually within one business day. Prefer to talk? Call or text <a href="tel:+14846366268">(484) 636-6268</a>.</p>
+      </div>
+      <form id="valf" class="vf" novalidate>
+        <label for="vAddr">Property address<input id="vAddr" name="addr" autocomplete="street-address" placeholder="Street address" required></label>
+        <div class="f3">
+          <label for="vZip">City or ZIP<input id="vZip" name="zip" autocomplete="postal-code"></label>
+          <label for="vType">Home type<select id="vType" name="ptype"><option>Single-family</option><option>Townhouse</option><option>Condo</option><option>Multifamily</option><option>Land / other</option></select></label>
+          <label for="vSqft">Sq ft (approx.)<input id="vSqft" name="sqft" type="number" inputmode="numeric" min="0" step="50"></label>
+          <label for="vBeds">Beds<select id="vBeds" name="beds"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6+</option></select></label>
+          <label for="vBaths">Baths<select id="vBaths" name="baths"><option>1</option><option>1.5</option><option selected>2</option><option>2.5</option><option>3</option><option>3.5</option><option>4+</option></select></label>
+          <label for="vCond">Condition<select id="vCond" name="cond"><option>Move-in ready</option><option>Updated recently</option><option selected>Some updates needed</option><option>Needs work</option></select></label>
+        </div>
+        <div class="f3">
+          <label for="vName">Name<input id="vName" name="name" autocomplete="name" required></label>
+          <label for="vPhone">Phone<input id="vPhone" name="phone" type="tel" autocomplete="tel"></label>
+          <label for="vEmail">Email<input id="vEmail" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label for="vWhen">When might you sell?<select id="vWhen" name="when"><option>Within 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>Just curious</option></select></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <button class="btn b1" type="submit" style="justify-self:start">Get my free home value</button>
+        <p class="msg" id="vOut" hidden></p>
+      </form>
     </div>
   </section>
 
@@ -678,36 +727,20 @@ dl.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 
   const LOADED=Date.now();
   const LEAD_TO="https://formsubmit.co/ajax/venkarealty@gmail.com";
-  document.getElementById("lead").addEventListener("submit",async e=>{
-    e.preventDefault();
-    const f=e.target,out=document.getElementById("fOut"),btn=f.querySelector("button[type=submit]");
-    if(!f.name.value.trim()||!f.email.checkValidity()||!f.email.value){out.hidden=false;out.textContent="Please add your name and a valid email so Venka can reply.";return}
+  const send=async(f,out,btn,label,data,okMsg,anchor)=>{
     // Spam checks: hidden honeypot, too-fast submit, too many links, and one message per minute from this browser
-    const fake=()=>{out.hidden=false;out.textContent="Thanks. Your message is on its way to Venka.";f.reset()};
+    const fake=()=>{out.hidden=false;out.textContent="Thanks. Your request is on its way to Venka.";f.reset()};
     if(f._honey&&f._honey.value){fake();return}
     if(Date.now()-LOADED<3000){fake();return}
-    const msgTxt=f.message.value||"";
-    if((msgTxt.match(/https?:\/\/|www\./gi)||[]).length>1){out.hidden=false;out.textContent="Please remove links from your message, or call or text Venka at (484) 636-6268.";return}
+    const txt=Object.values(data).join(" ");
+    if((txt.match(/https?:\/\/|www\./gi)||[]).length>1){out.hidden=false;out.textContent="Please remove links, or call or text Venka at (484) 636-6268.";return}
     try{const last=+localStorage.getItem("vr-sent")||0;if(Date.now()-last<60000){out.hidden=false;out.textContent="You just sent a message. Please wait a minute before sending another, or call or text (484) 636-6268.";return}}catch(err){}
-    const data={
-      _subject:"Website inquiry: "+f.intent.value+" ("+f.name.value.trim()+")",
-      _template:"table",
-      _honey:"",
-      _blacklist:"crypto, bitcoin, casino, viagra, seo services, backlinks, loan offer",
-      _replyto:f.email.value.trim(),
-      "Looking to":f.intent.value,
-      Name:f.name.value.trim(),
-      Phone:f.phone.value.trim()||"(not given)",
-      Email:f.email.value.trim(),
-      Area:f.area.value,
-      Timeline:f.when.value,
-      Message:f.message.value.trim()||"(no message)"
-    };
-    btn.disabled=true;btn.textContent="Sending...";out.hidden=false;out.textContent="Sending your message...";
+    data={_template:"table",_honey:"",_blacklist:"crypto, bitcoin, casino, viagra, seo services, backlinks, loan offer",...data};
+    btn.disabled=true;btn.textContent="Sending...";out.hidden=false;out.textContent="Sending...";
     const classic=()=>{
       // Fallback: a normal form post to FormSubmit, which shows its own confirmation and returns here.
       const h=document.createElement("form");h.method="POST";h.action=LEAD_TO.replace("/ajax/","/");h.style.display="none";
-      Object.entries({...data,_next:location.origin+location.pathname+"?sent=1#contact",_captcha:"true"}).forEach(([k,v])=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;h.appendChild(i)});
+      Object.entries({...data,_next:location.origin+location.pathname+"?sent=1#"+anchor,_captcha:"true"}).forEach(([k,v])=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;h.appendChild(i)});
       document.body.appendChild(h);h.submit();
     };
     try{
@@ -720,13 +753,52 @@ dl.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
         if(/activat/i.test(m)){out.textContent="Almost there: this form is being set up. The site owner needs to click the activation link FormSubmit just emailed to venkarealty@gmail.com. Until then, please call or text Venka at (484) 636-6268.";return}
         classic();return;
       }
-      out.textContent="Thanks, "+data.Name+". Your message is on its way to Venka, who will get back to you soon. For anything urgent, call or text (484) 636-6268.";
+      out.textContent=okMsg;
       f.reset();
       try{localStorage.setItem("vr-sent",Date.now())}catch(err){}
     }catch(err){
       console.warn("FormSubmit fetch failed, using normal form post",err);
       classic();return;
-    }finally{btn.disabled=false;btn.textContent="Send message"}
+    }finally{btn.disabled=false;btn.textContent=label}
+  };
+  document.getElementById("lead").addEventListener("submit",e=>{
+    e.preventDefault();
+    const f=e.target,out=document.getElementById("fOut"),btn=f.querySelector("button[type=submit]");
+    if(!f.name.value.trim()||!f.email.checkValidity()||!f.email.value){out.hidden=false;out.textContent="Please add your name and a valid email so Venka can reply.";return}
+    const name=f.name.value.trim();
+    send(f,out,btn,"Send message",{
+      _subject:"Website inquiry: "+f.intent.value+" ("+name+")",
+      _replyto:f.email.value.trim(),
+      "Looking to":f.intent.value,
+      Name:name,
+      Phone:f.phone.value.trim()||"(not given)",
+      Email:f.email.value.trim(),
+      Area:f.area.value,
+      Timeline:f.when.value,
+      Message:f.message.value.trim()||"(no message)"
+    },"Thanks, "+name+". Your message is on its way to Venka, who will get back to you soon. For anything urgent, call or text (484) 636-6268.","contact");
+  });
+  document.getElementById("valf").addEventListener("submit",e=>{
+    e.preventDefault();
+    const f=e.target,out=document.getElementById("vOut"),btn=f.querySelector("button[type=submit]");
+    if(!f.addr.value.trim()||!f.name.value.trim()||!f.email.value||!f.email.checkValidity()){out.hidden=false;out.textContent="Please add the property address, your name and a valid email.";return}
+    const name=f.name.value.trim();
+    send(f,out,btn,"Get my free home value",{
+      _subject:"Home value request: "+f.addr.value.trim()+" ("+name+")",
+      _replyto:f.email.value.trim(),
+      "Request":"Free home valuation (CMA)",
+      Address:f.addr.value.trim(),
+      "City / ZIP":f.zip.value.trim()||"(not given)",
+      "Home type":f.ptype.value,
+      Beds:f.beds.value,
+      Baths:f.baths.value,
+      "Sq ft":f.sqft.value||"(not given)",
+      Condition:f.cond.value,
+      "Selling timeline":f.when.value,
+      Name:name,
+      Phone:f.phone.value.trim()||"(not given)",
+      Email:f.email.value.trim()
+    },"Thanks, "+name+". Venka will prepare your home value report and reach out, usually within one business day.","value");
   });
   const qs=document.getElementById("qs");
   const qSync=()=>{document.getElementById("qGo").textContent=qs.qi.value==="sell"?"Get a home valuation":qs.qi.value==="rent"?"See rentals":"See homes"};
@@ -735,7 +807,7 @@ dl.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
     e.preventDefault();
     const k=qs.qi.value,area=document.getElementById("qArea").value;
     const fa=document.getElementById("fArea");[...fa.options].forEach(o=>{if(o.text===area)fa.value=o.value});
-    if(k==="sell"){document.getElementById("iSell").checked=true;document.getElementById("contact").scrollIntoView({behavior:"smooth"});return}
+    if(k==="sell"){document.getElementById("value").scrollIntoView({behavior:"smooth"});setTimeout(()=>document.getElementById("vAddr").focus({preventScroll:true}),600);return}
     cur=k;try{localStorage.setItem("vr-tab",cur)}catch(err){}
     drawTabs();drawGrid();
     document.getElementById(k==="rent"?"iRent":"iBuy").checked=true;
