@@ -303,7 +303,7 @@ legend{font-weight:600;font-size:.95rem;padding:0;margin-bottom:8px}
 @media(max-width:860px){.ct{grid-template-columns:1fr}}
 
 /* footer */
-footer{background:var(--foot,#0b0f2b);color:var(--onDeepMut);font-size:.92rem}
+footer{background:var(--foot,#0b0f2b);color:#b9bede;font-size:.92rem}
 footer .in{display:grid;gap:26px}
 .fa{font-style:normal;display:grid;gap:4px;text-align:right;color:var(--onDeepMut);font-size:.95rem}.fa b{color:#fff;font-weight:600}.fa a{text-decoration:none}.fa a:hover{text-decoration:underline}
 @media(max-width:640px){.fa{text-align:left}}
@@ -361,10 +361,6 @@ ul.ck.one{grid-template-columns:1fr}
 nav a,.bt small,.bt b{white-space:nowrap}
 @media(max-width:1320px){nav a[href="#calculator"]{display:none}}
 
-/* brand palette: navy + gold */
-:root{--foot:#0c1424;--brand:#1c2b4a;--brandDk:#0f1a30;--brandLt:#2c4170;--or:#b8913f;--orLt:#d9b76a;--orInk:light-dark(#8a6a24,#d9b76a);--onDeepMut:#cdd3e0;
-  --bg:light-dark(#ffffff,#0c1322);--soft:light-dark(#f6f4ef,#121b2e);--card:light-dark(#ffffff,#16213a);--ink:light-dark(#141b2b,#eef1f6);--mut:light-dark(#5a6070,#a8b0c2);--line:light-dark(#e4e0d6,#26324d);
-  --blue:light-dark(#1c2b4a,#9fb3dc);--deep:light-dark(#1c2b4a,#141f38)}
 .rates{margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);display:grid;gap:10px}
 .rt-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.rt-h span{font-size:.85rem;color:var(--mut)}
 .rt-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
@@ -734,7 +730,7 @@ nav a,.bt small,.bt b{white-space:nowrap}
     const price=v("cPrice"),loan=price*(1-Math.min(v("cDown"),100)/100),n=v("cYears")*12,r=v("cRate")/1200;
     const pi=loan<=0?0:(r===0?loan/n:loan*r/(1-Math.pow(1+r,-n)));
     const tax=price*v("cTax")/1200,ins=v("cIns")/12,tot=pi+tax+ins;
-    const parts=[["Principal and interest",pi,getComputedStyle(document.documentElement).getPropertyValue("--brand").trim()],["Property tax",tax,getComputedStyle(document.documentElement).getPropertyValue("--or").trim()],["Insurance",ins,"#9fb3dc"]];
+    const parts=[["Principal and interest",pi,getComputedStyle(document.documentElement).getPropertyValue("--brand").trim()],["Property tax",tax,getComputedStyle(document.documentElement).getPropertyValue("--or").trim()],["Insurance",ins,"#8e9bff"]];
     document.getElementById("cOut").textContent=money.format(tot);
     document.getElementById("cBar").innerHTML=parts.map(p=>`<span style="width:${tot?p[1]/tot*100:0}%;background:${p[2]}"></span>`).join("");
     document.getElementById("cLeg").innerHTML=parts.map(p=>`<div><span><i style="background:${p[2]}"></i>${p[0]}</span><b>${money.format(p[1])}</b></div>`).join("")+`<div><span>Loan amount</span><b>${money.format(loan)}</b></div>`;
