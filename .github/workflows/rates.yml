@@ -1,0 +1,31 @@
+# Refreshes rates.json from Optimal Blue OBMMI (via FRED) every hour, as the site owner asked. Optimal Blue publishes once per business day,
+# so most runs find no change and commit nothing (rates.json has no timestamp field).
+# Committing the new rates.json to main triggers the normal Amplify rebuild, so the site
+# shows the latest rates with their as-of date.
+name: Refresh mortgage rates hourly
+on:
+  schedule:
+    - cron: "15 * * * *"   # every hour; commits only when the rates actually change
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/rates.js
+      - name: Commit rates.json if it changed
+        run: |
+          git add rates.json
+          if git diff --cached --quiet; then
+            echo "No rate change"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update mortgage rates"
+            git push
+          fi
