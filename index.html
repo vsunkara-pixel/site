@@ -596,7 +596,7 @@ body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:G
       </div>
       <div class="tabs" role="group" aria-label="Filter homes" id="tabs"></div>
       <div class="grid" id="grid"></div>
-      <p class="note">Listings from public Bright MLS data shown on Homes.com, December 2026. Availability changes quickly, so call or text Venka for the latest. Sold homes include sales where Venka represented the buyer, the seller, or both.</p>
+      <p class="note">Listings and photos from public Bright MLS data shown on Homes.com, December 2026. Photos belong to their listing brokers and photographers. Availability changes quickly, so call or text Venka for the latest. Sold homes include sales where Venka represented the buyer, the seller, or both.</p>
     </div>
   </section>
 
@@ -669,6 +669,7 @@ body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:G
 
 <script>
 {
+  const PH="https://images.homes.com/listings/117/";
   const homes=[
     {s:"sale",p:625000,a:"21 Eagle Ln",ph:"9094791794-334225622/21-eagle-ln-malvern-pa",t:"Malvern, PA 19355",k:"town",bd:3,ba:"2.5",sf:2320},
     {s:"sale",p:530000,a:"135 Painters Way",ph:"6139947905-133433432/135-painters-way-pottstown-pa",t:"Pottstown, PA 19465",k:"house",bd:4,ba:"2.5",sf:3554},
@@ -721,7 +722,7 @@ body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:G
   try{cur=localStorage.getItem("vr-tab")||"sale"}catch(e){}
   const drawTabs=()=>{tabEl.innerHTML=tabs.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${n}<small>${k==="all"?homes.length:homes.filter(h=>h.s===k).length}</small></button>`).join("")};
   const drawGrid=()=>{
-    grid.innerHTML=homes.filter(h=>cur==="all"||h.s===cur).map((h,i)=>`<article class="card"><div class="art">${art(h,i)}<span class="pill p-${h.s}">${h.s==="sold"?"Sold "+h.d:lab[h.s]}</span></div><div class="cb"><div class="pr">${money.format(h.p)}${h.s==="rent"?"<small> /month</small>":""}</div><div class="ad">${h.a}</div><div class="tw">${h.t}</div><div class="sp"><span>${h.k==="town"?"Townhouse":"Single-family"}</span><span>${h.bd} bd</span><span>${h.ba} ba</span>${h.sf?`<span>${h.sf.toLocaleString("en-US")} sq ft</span>`:""}</div>${h.s!=="sold"?`<a class="property-cta" href="#contact" data-property="${h.a}, ${h.t}" data-intent="${h.s}">Request details <span aria-hidden="true">↗</span></a>`:""}</div></article>`).join("");
+    grid.innerHTML=homes.filter(h=>cur==="all"||h.s===cur).map((h,i)=>`<article class="card"><div class="art">${art(h,i)}${h.ph?`<img src="${PH}${h.ph}-primaryphoto.jpg" alt="${h.a}, ${h.t}" loading="lazy" decoding="async" width="650" height="432" onerror="this.remove()">`:""}<span class="pill p-${h.s}">${h.s==="sold"?"Sold "+h.d:lab[h.s]}</span></div><div class="cb"><div class="pr">${money.format(h.p)}${h.s==="rent"?"<small> /month</small>":""}</div><div class="ad">${h.a}</div><div class="tw">${h.t}</div><div class="sp"><span>${h.k==="town"?"Townhouse":"Single-family"}</span><span>${h.bd} bd</span><span>${h.ba} ba</span>${h.sf?`<span>${h.sf.toLocaleString("en-US")} sq ft</span>`:""}</div>${h.s!=="sold"?`<a class="property-cta" href="#contact" data-property="${h.a}, ${h.t}" data-intent="${h.s}">Request details <span aria-hidden="true">↗</span></a>`:""}</div></article>`).join("");
   };
   tabEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;try{localStorage.setItem("vr-tab",cur)}catch(err){}drawTabs();drawGrid()});
   drawTabs();drawGrid();
