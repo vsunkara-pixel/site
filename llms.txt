@@ -14,3 +14,15 @@
 - [How to buy a home in Chester County, PA](https://venkarealty.com/guides/chester-county-pa.html)
 - [How to buy a home in the Lehigh Valley, PA](https://venkarealty.com/guides/lehigh-valley-pa.html)
 - [How to buy a home in New Castle County, DE](https://venkarealty.com/guides/new-castle-county-de.html)
+
+## Community pages (homes for sale, community details, school districts, contact)
+
+- [Downingtown, PA homes for sale](https://venkarealty.com/communities/downingtown-pa.html)
+- [Chester Springs, PA homes for sale](https://venkarealty.com/communities/chester-springs-pa.html)
+- [Exton, PA homes for sale](https://venkarealty.com/communities/exton-pa.html)
+- [Malvern, PA homes for sale](https://venkarealty.com/communities/malvern-pa.html)
+- [West Chester, PA homes for sale](https://venkarealty.com/communities/west-chester-pa.html)
+- [Glen Mills, PA homes for sale](https://venkarealty.com/communities/glen-mills-pa.html)
+- [Macungie, PA homes for sale](https://venkarealty.com/communities/macungie-pa.html)
+- [New Castle, DE homes for sale](https://venkarealty.com/communities/new-castle-de.html)
+- [Middletown, DE homes for sale](https://venkarealty.com/communities/middletown-de.html)
