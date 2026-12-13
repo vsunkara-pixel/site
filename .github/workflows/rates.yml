@@ -1,10 +1,11 @@
-# Refreshes rates.json from Optimal Blue OBMMI (via FRED) once a day, as the site owner asked.
+# Refreshes rates.json from Optimal Blue OBMMI (via FRED) every hour, as the site owner asked. Optimal Blue publishes once per business day,
+# so most runs find no change and commit nothing (rates.json has no timestamp field).
 # Committing the new rates.json to main triggers the normal Amplify rebuild, so the site
 # shows the latest rates with their as-of date.
-name: Refresh mortgage rates daily
+name: Refresh mortgage rates hourly
 on:
   schedule:
-    - cron: "30 11 * * *"   # every day, 6:30 AM Eastern (11:30 UTC)
+    - cron: "15 * * * *"   # every hour; commits only when the rates actually change
   workflow_dispatch:
 permissions:
   contents: write

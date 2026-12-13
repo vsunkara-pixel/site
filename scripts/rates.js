@@ -24,7 +24,7 @@ const one = async s => {
   got.filter(g => g.status === "rejected").forEach(g => console.warn("rates:", g.reason.message));
   if (!items.length) { console.warn("Could not refresh mortgage rates; keeping existing rates.json if present"); return; }
   const asOf = items.map(i => i.asOf).sort().pop();
-  const out = { source: "Optimal Blue Mortgage Market Indices (via FRED)", asOf, items, fetched: new Date().toISOString() };
+  const out = { source: "Optimal Blue Mortgage Market Indices (via FRED)", asOf, items };
   fs.writeFileSync("rates.json", JSON.stringify(out, null, 2) + "\n");
   console.log("rates.json:", JSON.stringify(out));
 })();
