@@ -367,10 +367,10 @@ nav a,.bt small,.bt b{white-space:nowrap}
   --blue:light-dark(#1c2b4a,#9fb3dc);--deep:light-dark(#1c2b4a,#141f38)}
 .rates{margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);display:grid;gap:10px}
 .rt-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.rt-h span{font-size:.85rem;color:var(--mut)}
-.rt-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rt-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
 .rt{all:unset;cursor:pointer;display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid transparent}
 .rt:hover,.rt:focus-visible{border-color:var(--or)}
-.rt small{font-size:.8rem;color:var(--mut)}.rt b{font:700 1.6rem/1.1 Outfit,system-ui,sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}.rt i{font-style:normal;font-size:.8rem;color:var(--mut)}
+.rt small{font-size:.8rem;color:var(--mut)}.rt b{font:700 1.35rem/1.1 Outfit,system-ui,sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}.rt i{font-style:normal;font-size:.8rem;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -626,11 +626,8 @@ nav a,.bt small,.bt b{white-space:nowrap}
         <p class="lede">Try a price from the listings above. The estimate covers principal, interest, property tax and insurance. Venka can connect you with local lenders for an exact quote.</p>
         <div class="rates" id="rates" hidden>
           <div class="rt-h"><b>Current mortgage rates</b><span id="rtAsOf"></span></div>
-          <div class="rt-row">
-            <button type="button" class="rt" data-yrs="30"><small>30-year fixed</small><b id="rt30"></b><i id="rt30d"></i></button>
-            <button type="button" class="rt" data-yrs="15"><small>15-year fixed</small><b id="rt15"></b><i id="rt15d"></i></button>
-          </div>
-          <p class="fine">National weekly averages from the <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Freddie Mac Primary Mortgage Market Survey</a>. Tap a rate to use it in the calculator. Your rate depends on credit, down payment and lender.</p>
+          <div class="rt-row" id="rtRow"></div>
+          <p class="fine">Daily national averages of rates lenders are locking, from the <a href="https://www2.optimalblue.com/obmmi/" target="_blank" rel="noopener">Optimal Blue Mortgage Market Indices</a>. Tap a rate to use it in the calculator. Your rate depends on credit, down payment and lender.</p>
         </div>
       </div>
       <div class="cbox">
@@ -745,17 +742,18 @@ nav a,.bt small,.bt b{white-space:nowrap}
   ids.forEach(id=>document.getElementById(id).addEventListener("input",calc));
   calc();
 
-  // Current mortgage rates (rates.json is refreshed from Freddie Mac PMMS during each site build)
+  // Current mortgage rates (rates.json is refreshed from Optimal Blue OBMMI via FRED during each site build)
   fetch("rates.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{
-    if(!d||!d.r30||!d.r15)return;
-    const fmt=v=>v.toFixed(2)+"%",chg=(v,p)=>p==null?"":(v===p?"Unchanged from last week":(v<p?"Down ":"Up ")+Math.abs(v-p).toFixed(2)+" from last week");
-    document.getElementById("rt30").textContent=fmt(d.r30);document.getElementById("rt15").textContent=fmt(d.r15);
-    document.getElementById("rt30d").textContent=chg(d.r30,d.prev30);document.getElementById("rt15d").textContent=chg(d.r15,d.prev15);
-    const dt=new Date(d.asOf+"T12:00:00");document.getElementById("rtAsOf").textContent="Week of "+dt.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+    if(!d||!Array.isArray(d.items)||!d.items.length)return;
+    const chg=(v,p)=>p==null?"":(v===p?"No change":(v<p?"\u2193 ":"\u2191 ")+Math.abs(v-p).toFixed(2)+" vs prior day");
+    const row=document.getElementById("rtRow"),rate=document.getElementById("cRate"),yrs=document.getElementById("cYears");
+    d.items.forEach(it=>{const b=document.createElement("button");b.type="button";b.className="rt";
+      b.innerHTML="<small></small><b></b><i></i>";b.children[0].textContent=it.label;b.children[1].textContent=it.rate.toFixed(2)+"%";b.children[2].textContent=chg(it.rate,it.prev);
+      b.addEventListener("click",()=>{rate.value=it.rate;yrs.value=String(it.yrs);rate.dataset.touched="1";calc()});row.appendChild(b)});
+    const dt=new Date(d.asOf+"T12:00:00");document.getElementById("rtAsOf").textContent="As of "+dt.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
     document.getElementById("rates").hidden=false;
-    const rate=document.getElementById("cRate"),yrs=document.getElementById("cYears");
-    if(!rate.dataset.touched){rate.value=d.r30;calc()}
-    document.querySelectorAll(".rt").forEach(b=>b.addEventListener("click",()=>{const y=b.dataset.yrs;rate.value=y==="15"?d.r15:d.r30;yrs.value=y;rate.dataset.touched="1";calc()}));
+    const base=d.items.find(i=>i.id==="OBMMIC30YF");
+    if(base&&!rate.dataset.touched){rate.value=base.rate;calc()}
   }).catch(()=>{});
   document.getElementById("cRate").addEventListener("input",e=>{e.target.dataset.touched="1"});
   const LOADED=Date.now();
