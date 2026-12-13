@@ -372,6 +372,7 @@ nav a,.bt small,.bt b{white-space:nowrap}
 :root{--bg:light-dark(#fff,#101a28);--soft:light-dark(#f6f3ed,#172536);--card:light-dark(#fff,#1d2b3d);--ink:light-dark(#14263b,#f6f2ea);--mut:light-dark(#536273,#b8c4d1);--line:light-dark(#e1ded6,#35465a);--blue:light-dark(#17344f,#e2c38c);--deep:#14283f;--brand:#17344f;--brandDk:#101e30;--brandLt:#294761;--or:#d2b17a;--orInk:light-dark(#80602f,#e2c38c);--orLt:#e2c38c;--onDeepMut:#d2dbe4}
 body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.035em}h2{line-height:1.13}.kick{font-size:.75rem;text-transform:uppercase;letter-spacing:.19em;font-weight:700}.btn{border-radius:8px;font-size:.94rem}.b1:hover{background:#e3c894}.hx{background:var(--soft)}.hx:before{display:none}.hx-in{max-width:1400px;grid-template-columns:1.08fr .92fr;padding-block:clamp(44px,6vw,90px);gap:clamp(28px,5vw,80px)}.hx h1{font-size:clamp(2.7rem,5vw,5rem);line-height:1.06}.hx h1 em{font-style:italic;color:var(--orInk)}.hx-kick{border:0;padding:0;background:none;font-size:.77rem;letter-spacing:.04em}.hx-lede{font-size:1.15rem;line-height:1.75}.hx-panel{border-radius:12px;padding:30px;background:linear-gradient(150deg,#294761,#14283f 65%);box-shadow:0 18px 40px #101e3022}.hx-panel:after{display:none}.qs,.cbox,.card,.sv article,.ablist,.commit{border-radius:12px}.qs{padding:18px}.qs-seg,.qs-seg label,.tabs button{border-radius:8px}.qs .btn,.qs-f{border-radius:8px}.card{box-shadow:0 5px 20px #101e3009}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}.art{aspect-ratio:16/11}.cb{padding:20px;gap:6px}.pr{font-size:1.75rem}.ad{font-size:1.08rem}.pill{border-radius:5px;letter-spacing:.03em}.sv article{padding:30px}.ic{border-radius:8px}.head{max-width:850px}.head .lede{line-height:1.75}.band{padding-block:clamp(60px,7vw,108px)}.ar article{border-top:1px solid var(--or)}.ar li{border-radius:5px}.bt b{font-family:Georgia,serif;letter-spacing:.01em}.property-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:11px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-size:.9rem;font-weight:700;color:var(--blue)}.property-cta:hover{background:var(--soft)}.mobile-nav{display:none}.hero-photo-new{aspect-ratio:16/8;overflow:hidden;border-radius:12px;margin-bottom:14px;background:var(--deep)}.hero-photo-new img{width:100%;height:100%;object-fit:cover;display:block}.hero-photo-new small{display:none}.quick-actions{display:flex;gap:12px;flex-wrap:wrap}.quick-actions a{font-size:.9rem;font-weight:600;text-decoration:underline;text-underline-offset:4px;color:var(--blue)}@media(max-width:960px){.hx-in{grid-template-columns:1fr}.hx-art{max-width:none}.hero-photo-new{aspect-ratio:16/7}}@media(max-width:900px){.mobile-nav{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;white-space:nowrap}.mobile-nav a{font-size:.8rem;padding:6px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink)}}@media(max-width:560px){.hx h1{font-size:2.75rem}.hx-panel{padding:22px}.hero-photo-new{aspect-ratio:16/9}.hx-kick{font-size:.72rem}.grid{gap:18px}}
 
+.ar{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:1000px){.ar{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ar{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -604,8 +605,8 @@ body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:G
     <div class="in">
       <div class="head">
         <span class="kick">Where Venka works</span>
-        <h2>Communities across Southeastern PA, the Lehigh Valley and Delaware</h2>
-        <p class="lede">Towns where Venka has recently listed, leased or sold homes.</p>
+        <h2>Communities across Pennsylvania and Delaware</h2>
+        <p class="lede">Towns Venka serves across Pennsylvania and Delaware, including many where Venka has recently listed, leased or sold homes.</p>
       </div>
       <div class="ar" id="areaList"></div>
     </div>
@@ -692,11 +693,13 @@ body{font-family:Figtree,Arial,sans-serif}h1,h2,h3,.hx h1,.pr,.big{font-family:G
     {s:"sold",p:515000,d:"Mar 2025",a:"2256 Matts Way",ph:"8625754993-843139681/2256-matts-way-warrington-pa",t:"Warrington, PA 18976",k:"town",bd:3,ba:"2.5",sf:2640}
   ];
   const areas=[
-    {n:"Chester County",d:"Townhouse communities and estate homes in top-rated school districts, from the Route 100 corridor to the Main Line edge.",t:["Downingtown","Chester Springs","Exton","Malvern","West Bradford","Upper Uwchlan"]},
-    {n:"Lehigh Valley",d:"Newer townhome neighborhoods with easy access to I-78 and the PA Turnpike, popular with renters and first-time buyers.",t:["Macungie","Upper Macungie","Fogelsville","Trexlertown","Breinigsville"]},
-    {n:"Philadelphia suburbs",d:"Delaware, Montgomery and Bucks County towns close to the city, King of Prussia and the Blue Route.",t:["Media","Glen Mills","Concord","King of Prussia","Pottstown","Warrington","Sellersville"]},
-    {n:"Delaware",d:"Licensed in Delaware for buyers, sellers and renters in New Castle County, and for moves between the two states.",t:["New Castle","New Castle County"]}
-  ];
+   {n:"Chester County",d:"Townhouse communities and estate homes in top-rated school districts, from the Route 100 corridor to the Main Line edge.",t:["Downingtown","Exton","West Chester","Malvern","Chester Springs","Phoenixville","Kennett Square","Coatesville","West Bradford","Upper Uwchlan"]},
+   {n:"Montgomery County",d:"Fast-growing towns near King of Prussia, the Turnpike and Route 422, with new construction and strong schools.",t:["King of Prussia","Collegeville","Royersford","Blue Bell","Lansdale","Norristown","Pottstown"]},
+   {n:"Delaware and Bucks Counties",d:"Established suburbs close to Philadelphia and the Blue Route, plus Bucks County towns with room to grow.",t:["Media","Glen Mills","Newtown Square","Concord","Broomall","Doylestown","Warrington","Sellersville"]},
+   {n:"Lehigh Valley",d:"Newer townhome neighborhoods and city living with easy access to I-78 and the PA Turnpike, popular with renters and first-time buyers.",t:["Allentown","Bethlehem","Easton","Emmaus","Macungie","Upper Macungie","Fogelsville","Trexlertown","Breinigsville"]},
+   {n:"Berks and Lancaster",d:"More space for the money, from Reading's suburbs to Lancaster County's small towns and new communities.",t:["Reading","Wyomissing","Sinking Spring","Lancaster","Lititz","Ephrata","Elizabethtown"]},
+   {n:"Delaware",d:"Licensed in Delaware for buyers, sellers and renters statewide, and for moves between the two states.",t:["Wilmington","Newark","Hockessin","Bear","Middletown","Smyrna","Dover","Lewes","Rehoboth Beach"]}
+ ];
   const tabs=[["all","All"],["sale","For sale"],["rent","For rent"],["sold","Recently sold"]];
   const lab={sale:"For sale",rent:"For rent",sold:"Sold"};
   const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
