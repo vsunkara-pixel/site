@@ -361,18 +361,17 @@ ul.ck.one{grid-template-columns:1fr}
 nav a,.bt small,.bt b{white-space:nowrap}
 @media(max-width:1320px){nav a[href="#calculator"]{display:none}}
 
-/* palette previews: ?palette=navy | charcoal | slate */
-:root[data-palette=navy]{--foot:#0c1424;--brand:#1c2b4a;--brandDk:#0f1a30;--brandLt:#2c4170;--or:#b8913f;--orLt:#d9b76a;--orInk:light-dark(#8a6a24,#d9b76a);--onDeepMut:#cdd3e0;
+/* brand palette: navy + gold */
+:root{--foot:#0c1424;--brand:#1c2b4a;--brandDk:#0f1a30;--brandLt:#2c4170;--or:#b8913f;--orLt:#d9b76a;--orInk:light-dark(#8a6a24,#d9b76a);--onDeepMut:#cdd3e0;
   --bg:light-dark(#ffffff,#0c1322);--soft:light-dark(#f6f4ef,#121b2e);--card:light-dark(#ffffff,#16213a);--ink:light-dark(#141b2b,#eef1f6);--mut:light-dark(#5a6070,#a8b0c2);--line:light-dark(#e4e0d6,#26324d);
   --blue:light-dark(#1c2b4a,#9fb3dc);--deep:light-dark(#1c2b4a,#141f38)}
-:root[data-palette=charcoal]{--foot:#121317;--brand:#262a33;--brandDk:#15171c;--brandLt:#3a404c;--or:#b46a3c;--orLt:#d99266;--orInk:light-dark(#8d4f29,#d99266);--onDeepMut:#cfd2d8;
-  --bg:light-dark(#ffffff,#121316);--soft:light-dark(#f5f4f2,#1a1c20);--card:light-dark(#ffffff,#202227);--ink:light-dark(#1b1d22,#f0f0f2);--mut:light-dark(#5d616b,#a9adb6);--line:light-dark(#e3e1dd,#2f323a);
-  --blue:light-dark(#262a33,#c6cad3);--deep:light-dark(#262a33,#1c1e23)}
-:root[data-palette=slate]{--foot:#0d1a28;--brand:#1f3b57;--brandDk:#11233a;--brandLt:#2f5478;--or:#c7843f;--orLt:#e3a96b;--orInk:light-dark(#95601f,#e3a96b);--onDeepMut:#cdd9e4;
-  --bg:light-dark(#ffffff,#0e1720);--soft:light-dark(#f2f5f7,#15212d);--card:light-dark(#ffffff,#1a2836);--ink:light-dark(#13212e,#eef3f7);--mut:light-dark(#566572,#a6b5c2);--line:light-dark(#dde4ea,#283a4c);
-  --blue:light-dark(#1f3b57,#9cc0e0);--deep:light-dark(#1f3b57,#162a3f)}
+.rates{margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);display:grid;gap:10px}
+.rt-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.rt-h span{font-size:.85rem;color:var(--mut)}
+.rt-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rt{all:unset;cursor:pointer;display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid transparent}
+.rt:hover,.rt:focus-visible{border-color:var(--or)}
+.rt small{font-size:.8rem;color:var(--mut)}.rt b{font:700 1.6rem/1.1 Outfit,system-ui,sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}.rt i{font-style:normal;font-size:.8rem;color:var(--mut)}
 </style>
-<script>try{var pp=new URLSearchParams(location.search).get("palette");if(/^(navy|charcoal|slate)$/.test(pp))document.documentElement.dataset.palette=pp}catch(e){}</script>
 </head>
 <body>
 
@@ -625,6 +624,14 @@ nav a,.bt small,.bt b{white-space:nowrap}
         <span class="kick">Plan your budget</span>
         <h2>What would your monthly payment be?</h2>
         <p class="lede">Try a price from the listings above. The estimate covers principal, interest, property tax and insurance. Venka can connect you with local lenders for an exact quote.</p>
+        <div class="rates" id="rates" hidden>
+          <div class="rt-h"><b>Current mortgage rates</b><span id="rtAsOf"></span></div>
+          <div class="rt-row">
+            <button type="button" class="rt" data-yrs="30"><small>30-year fixed</small><b id="rt30"></b><i id="rt30d"></i></button>
+            <button type="button" class="rt" data-yrs="15"><small>15-year fixed</small><b id="rt15"></b><i id="rt15d"></i></button>
+          </div>
+          <p class="fine">National weekly averages from the <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Freddie Mac Primary Mortgage Market Survey</a>. Tap a rate to use it in the calculator. Your rate depends on credit, down payment and lender.</p>
+        </div>
       </div>
       <div class="cbox">
         <div class="f2">
@@ -730,7 +737,7 @@ nav a,.bt small,.bt b{white-space:nowrap}
     const price=v("cPrice"),loan=price*(1-Math.min(v("cDown"),100)/100),n=v("cYears")*12,r=v("cRate")/1200;
     const pi=loan<=0?0:(r===0?loan/n:loan*r/(1-Math.pow(1+r,-n)));
     const tax=price*v("cTax")/1200,ins=v("cIns")/12,tot=pi+tax+ins;
-    const parts=[["Principal and interest",pi,getComputedStyle(document.documentElement).getPropertyValue("--brand").trim()],["Property tax",tax,getComputedStyle(document.documentElement).getPropertyValue("--or").trim()],["Insurance",ins,"#8e9bff"]];
+    const parts=[["Principal and interest",pi,getComputedStyle(document.documentElement).getPropertyValue("--brand").trim()],["Property tax",tax,getComputedStyle(document.documentElement).getPropertyValue("--or").trim()],["Insurance",ins,"#9fb3dc"]];
     document.getElementById("cOut").textContent=money.format(tot);
     document.getElementById("cBar").innerHTML=parts.map(p=>`<span style="width:${tot?p[1]/tot*100:0}%;background:${p[2]}"></span>`).join("");
     document.getElementById("cLeg").innerHTML=parts.map(p=>`<div><span><i style="background:${p[2]}"></i>${p[0]}</span><b>${money.format(p[1])}</b></div>`).join("")+`<div><span>Loan amount</span><b>${money.format(loan)}</b></div>`;
@@ -738,6 +745,19 @@ nav a,.bt small,.bt b{white-space:nowrap}
   ids.forEach(id=>document.getElementById(id).addEventListener("input",calc));
   calc();
 
+  // Current mortgage rates (rates.json is refreshed from Freddie Mac PMMS during each site build)
+  fetch("rates.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d||!d.r30||!d.r15)return;
+    const fmt=v=>v.toFixed(2)+"%",chg=(v,p)=>p==null?"":(v===p?"Unchanged from last week":(v<p?"Down ":"Up ")+Math.abs(v-p).toFixed(2)+" from last week");
+    document.getElementById("rt30").textContent=fmt(d.r30);document.getElementById("rt15").textContent=fmt(d.r15);
+    document.getElementById("rt30d").textContent=chg(d.r30,d.prev30);document.getElementById("rt15d").textContent=chg(d.r15,d.prev15);
+    const dt=new Date(d.asOf+"T12:00:00");document.getElementById("rtAsOf").textContent="Week of "+dt.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+    document.getElementById("rates").hidden=false;
+    const rate=document.getElementById("cRate"),yrs=document.getElementById("cYears");
+    if(!rate.dataset.touched){rate.value=d.r30;calc()}
+    document.querySelectorAll(".rt").forEach(b=>b.addEventListener("click",()=>{const y=b.dataset.yrs;rate.value=y==="15"?d.r15:d.r30;yrs.value=y;rate.dataset.touched="1";calc()}));
+  }).catch(()=>{});
+  document.getElementById("cRate").addEventListener("input",e=>{e.target.dataset.touched="1"});
   const LOADED=Date.now();
   const LEAD_TO="https://formsubmit.co/ajax/venkarealty@gmail.com";
   const send=async(f,out,btn,label,data,okMsg,anchor)=>{
