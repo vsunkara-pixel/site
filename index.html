@@ -136,8 +136,10 @@ nav .btn{min-height:42px;padding:0 18px;color:#1d1206}
 .hx-call>span{font-size:.9rem;color:#c3c8ec}
 .hx-call>a{font:700 1.7rem/1.1 Outfit,system-ui,sans-serif;color:#fff;text-decoration:none;letter-spacing:-.01em}
 .hx-off{color:#c3c8ec;font-size:.85rem}
-.hx-call-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.hx-call-row .btn{min-height:46px;padding:0 20px}
+.hx-call-row{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px;margin-top:10px}
+.hx-call-row .btn{min-height:44px;padding:0 14px;font-size:.92rem;white-space:nowrap}
+.hx-call-row .btn svg{width:18px;height:18px}
+@media(max-width:400px){.hx-call-row{grid-template-columns:1fr 1fr}.hx-call-row .hx-ghost{grid-column:1/-1}}
 .hx-ghost{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
 .hx-ghost:hover{background:rgba(255,255,255,.1)}
 .hx-wa{background:#25d366;color:#0b2e17;gap:8px}
