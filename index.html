@@ -257,7 +257,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 @media(max-width:460px){.f2{grid-template-columns:1fr}}
 
 /* about */
-.about{background:var(--soft)}
+.about{background:var(--bg)}
+#homes,#contact{background:var(--soft)}
 .ab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:start}
 .ab .tx{display:grid;gap:18px}
 .ab .tx p{max-width:64ch}
@@ -321,10 +322,10 @@ footer .in{display:grid;gap:26px}
     </a>
     <nav aria-label="Main">
       <a href="#services">Services</a>
+      <a href="#about">About</a>
       <a href="#homes">Homes</a>
       <a href="#areas">Areas</a>
       <a href="#calculator">Calculator</a>
-      <a href="#about">About</a>
       <a class="tel" href="tel:+14846366268"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>(484) 636-6268</a>
       <a class="btn b1" href="#contact">Contact Venka</a>
     </nav>
@@ -412,56 +413,6 @@ footer .in{display:grid;gap:26px}
     </div>
   </section>
 
-  <section class="band" id="homes">
-    <div class="in">
-      <div class="head">
-        <span class="kick">Current and recent homes</span>
-        <h2>Homes Venka is listing, leasing and has sold</h2>
-        <p class="lede">From Lehigh Valley rentals to Chester Springs estates. Filter by what you're looking for.</p>
-      </div>
-      <div class="tabs" role="group" aria-label="Filter homes" id="tabs"></div>
-      <div class="grid" id="grid"></div>
-      <p class="note">Listings and photos from public Bright MLS data shown on Homes.com, December 2026. Photos belong to their listing brokers and photographers. Availability changes quickly, so call or text Venka for the latest. Sold homes include sales where Venka represented the buyer, the seller, or both.</p>
-    </div>
-  </section>
-
-  <section class="band areas" id="areas">
-    <div class="in">
-      <div class="head">
-        <span class="kick">Where Venka works</span>
-        <h2>Communities across Southeastern PA, the Lehigh Valley and Delaware</h2>
-        <p class="lede">Towns where Venka has recently listed, leased or sold homes.</p>
-      </div>
-      <div class="ar" id="areaList"></div>
-    </div>
-  </section>
-
-  <section class="band" id="calculator">
-    <div class="in calc">
-      <div class="head" style="margin:0">
-        <span class="kick">Plan your budget</span>
-        <h2>What would your monthly payment be?</h2>
-        <p class="lede">Try a price from the listings above. The estimate covers principal, interest, property tax and insurance. Venka can connect you with local lenders for an exact quote.</p>
-      </div>
-      <div class="cbox">
-        <div class="f2">
-          <label for="cPrice">Home price ($)<input id="cPrice" type="number" inputmode="numeric" min="0" step="5000" value="600000"></label>
-          <label for="cDown">Down payment (%)<input id="cDown" type="number" inputmode="decimal" min="0" max="100" step="1" value="20"></label>
-          <label for="cRate">Interest rate (%)<input id="cRate" type="number" inputmode="decimal" min="0" step="0.05" value="6.25"></label>
-          <label for="cYears">Loan term<select id="cYears"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></label>
-          <label for="cTax">Property tax (% per year)<input id="cTax" type="number" inputmode="decimal" min="0" step="0.05" value="1.6"></label>
-          <label for="cIns">Insurance ($ per year)<input id="cIns" type="number" inputmode="numeric" min="0" step="50" value="1500"></label>
-        </div>
-        <div class="out" aria-live="polite">
-          <div><div class="big" id="cOut">$0</div><span class="fine">estimated per month</span></div>
-          <div class="bar" id="cBar"></div>
-          <div class="leg" id="cLeg"></div>
-          <p class="fine">Starting values are examples: rate and tax vary by lender and township. Not a loan offer.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="band about" id="about">
     <div class="in ab">
       <div class="head" style="margin:0">
@@ -515,6 +466,56 @@ footer .in{display:grid;gap:26px}
         <div class="rev">
           <h3>Worked with Venka?</h3>
           <p>Reviews help the next family decide. Share your experience on Venka's <a href="https://www.homes.com/real-estate-agents/venka-sunkara/397tfhg/" target="_blank" rel="noopener">Homes.com</a> or <a href="https://www.ratemyagent.com/real-estate-agent/venka-sunkara-b17fei/sales" target="_blank" rel="noopener">RateMyAgent</a> profile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="homes">
+    <div class="in">
+      <div class="head">
+        <span class="kick">Current and recent homes</span>
+        <h2>Homes Venka is listing, leasing and has sold</h2>
+        <p class="lede">From Lehigh Valley rentals to Chester Springs estates. Filter by what you're looking for.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="Filter homes" id="tabs"></div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Listings and photos from public Bright MLS data shown on Homes.com, December 2026. Photos belong to their listing brokers and photographers. Availability changes quickly, so call or text Venka for the latest. Sold homes include sales where Venka represented the buyer, the seller, or both.</p>
+    </div>
+  </section>
+
+  <section class="band areas" id="areas">
+    <div class="in">
+      <div class="head">
+        <span class="kick">Where Venka works</span>
+        <h2>Communities across Southeastern PA, the Lehigh Valley and Delaware</h2>
+        <p class="lede">Towns where Venka has recently listed, leased or sold homes.</p>
+      </div>
+      <div class="ar" id="areaList"></div>
+    </div>
+  </section>
+
+  <section class="band" id="calculator">
+    <div class="in calc">
+      <div class="head" style="margin:0">
+        <span class="kick">Plan your budget</span>
+        <h2>What would your monthly payment be?</h2>
+        <p class="lede">Try a price from the listings above. The estimate covers principal, interest, property tax and insurance. Venka can connect you with local lenders for an exact quote.</p>
+      </div>
+      <div class="cbox">
+        <div class="f2">
+          <label for="cPrice">Home price ($)<input id="cPrice" type="number" inputmode="numeric" min="0" step="5000" value="600000"></label>
+          <label for="cDown">Down payment (%)<input id="cDown" type="number" inputmode="decimal" min="0" max="100" step="1" value="20"></label>
+          <label for="cRate">Interest rate (%)<input id="cRate" type="number" inputmode="decimal" min="0" step="0.05" value="6.25"></label>
+          <label for="cYears">Loan term<select id="cYears"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></label>
+          <label for="cTax">Property tax (% per year)<input id="cTax" type="number" inputmode="decimal" min="0" step="0.05" value="1.6"></label>
+          <label for="cIns">Insurance ($ per year)<input id="cIns" type="number" inputmode="numeric" min="0" step="50" value="1500"></label>
+        </div>
+        <div class="out" aria-live="polite">
+          <div><div class="big" id="cOut">$0</div><span class="fine">estimated per month</span></div>
+          <div class="bar" id="cBar"></div>
+          <div class="leg" id="cLeg"></div>
+          <p class="fine">Starting values are examples: rate and tax vary by lender and township. Not a loan offer.</p>
         </div>
       </div>
     </div>
