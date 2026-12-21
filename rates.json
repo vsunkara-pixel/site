@@ -3,12 +3,12 @@
   "asOf": "2026-12-17",
   "items": [
     {
-      "id": "OBMMIJUMBO30YF",
-      "label": "30-year jumbo",
+      "id": "OBMMIVA30YF",
+      "label": "30-year VA",
       "yrs": 30,
       "asOf": "2026-12-17",
-      "rate": 7.16,
-      "prev": 7.47
+      "rate": 6.8,
+      "prev": 6.87
     }
   ]
 }
