@@ -3,12 +3,12 @@
   "asOf": "2026-12-18",
   "items": [
     {
-      "id": "OBMMIC30YF",
-      "label": "30-year fixed",
+      "id": "OBMMIFHA30YF",
+      "label": "30-year FHA",
       "yrs": 30,
       "asOf": "2026-12-18",
-      "rate": 7.18,
-      "prev": 7.17
+      "rate": 6.94,
+      "prev": 7.04
     }
   ]
 }
