@@ -3,12 +3,28 @@
   "asOf": "2026-12-18",
   "items": [
     {
-      "id": "OBMMIC30YF",
-      "label": "30-year fixed",
+      "id": "OBMMIC15YF",
+      "label": "15-year fixed",
+      "yrs": 15,
+      "asOf": "2026-12-18",
+      "rate": 6.61,
+      "prev": 6.63
+    },
+    {
+      "id": "OBMMIFHA30YF",
+      "label": "30-year FHA",
       "yrs": 30,
       "asOf": "2026-12-18",
-      "rate": 7.18,
-      "prev": 7.17
+      "rate": 6.94,
+      "prev": 7.04
+    },
+    {
+      "id": "OBMMIVA30YF",
+      "label": "30-year VA",
+      "yrs": 30,
+      "asOf": "2026-12-18",
+      "rate": 6.81,
+      "prev": 6.8
     },
     {
       "id": "OBMMIJUMBO30YF",
