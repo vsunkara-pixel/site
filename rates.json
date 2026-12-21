@@ -3,12 +3,12 @@
   "asOf": "2026-12-17",
   "items": [
     {
-      "id": "OBMMIC30YF",
-      "label": "30-year fixed",
-      "yrs": 30,
+      "id": "OBMMIC15YF",
+      "label": "15-year fixed",
+      "yrs": 15,
       "asOf": "2026-12-17",
-      "rate": 7.17,
-      "prev": 7.14
+      "rate": 6.63,
+      "prev": 6.43
     },
     {
       "id": "OBMMIFHA30YF",
