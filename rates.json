@@ -1,46 +1,46 @@
 {
   "source": "Optimal Blue Mortgage Market Indices (via FRED)",
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "items": [
     {
       "id": "OBMMIC30YF",
       "label": "30-year fixed",
       "yrs": 30,
-      "asOf": "2026-12-22",
-      "rate": 7.19,
-      "prev": 7.2
+      "asOf": "2026-12-23",
+      "rate": 7.2,
+      "prev": 7.19
     },
     {
       "id": "OBMMIC15YF",
       "label": "15-year fixed",
       "yrs": 15,
-      "asOf": "2026-12-22",
-      "rate": 6.49,
-      "prev": 6.76
+      "asOf": "2026-12-23",
+      "rate": 6.67,
+      "prev": 6.49
     },
     {
       "id": "OBMMIFHA30YF",
       "label": "30-year FHA",
       "yrs": 30,
-      "asOf": "2026-12-22",
-      "rate": 6.99,
-      "prev": 6.95
+      "asOf": "2026-12-23",
+      "rate": 7.04,
+      "prev": 6.99
     },
     {
       "id": "OBMMIVA30YF",
       "label": "30-year VA",
       "yrs": 30,
-      "asOf": "2026-12-22",
-      "rate": 6.82,
-      "prev": 6.85
+      "asOf": "2026-12-23",
+      "rate": 6.84,
+      "prev": 6.82
     },
     {
       "id": "OBMMIJUMBO30YF",
       "label": "30-year jumbo",
       "yrs": 30,
-      "asOf": "2026-12-22",
-      "rate": 7.36,
-      "prev": 7.28
+      "asOf": "2026-12-23",
+      "rate": 7.18,
+      "prev": 7.36
     }
   ]
 }
