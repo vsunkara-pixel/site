@@ -1,6 +1,6 @@
 {
   "source": "Optimal Blue Mortgage Market Indices (via FRED)",
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-28",
   "items": [
     {
       "id": "OBMMIC30YF",
@@ -38,9 +38,9 @@
       "id": "OBMMIJUMBO30YF",
       "label": "30-year jumbo",
       "yrs": 30,
-      "asOf": "2026-12-23",
-      "rate": 7.18,
-      "prev": 7.36
+      "asOf": "2026-12-28",
+      "rate": 7.38,
+      "prev": 7.18
     }
   ]
 }
